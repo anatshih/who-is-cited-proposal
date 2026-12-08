@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Is Cited? Source Type in Generative AI Answers and Consumers' Trust | Research proposal</title>
+<style>
+:root{--ink:#16202e;--mute:#5a6475;--line:#e3e7ee;--bg:#ffffff;--soft:#f6f8fb;--accent:#1d4f91;--accent2:#eaf1fa;--amber:#9a5d0b;--amber2:#fff6e6;--green:#1f7a4d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+#side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--soft);border-right:1px solid var(--line);padding:28px 22px 24px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+#side .brand{font-weight:700;font-size:15px;color:var(--ink);line-height:1.35;margin:0 0 4px}
+#side .who{color:var(--mute);font-size:12.5px;margin:0 0 22px}
+#side .grp{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px;font-weight:600}
+#side ol{list-style:none;margin:0;padding:0}
+#side li{margin:0}
+#side a{display:flex;gap:8px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+#side a span{color:var(--mute);min-width:20px;font-variant-numeric:tabular-nums}
+#side a:hover{background:#e9eef5}
+#side a.on{background:var(--accent);color:#fff}
+#side a.on span{color:#cfe0f5}
+#menuBtn{display:none}
+main{max-width:880px;width:100%;margin:0 auto;padding:44px 48px 90px}
+h1,h2,h3,.sans,.facts,.meta,table,.small,.nv,.ok{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.kicker{font:600 12.5px system-ui,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-size:34px;line-height:1.2;margin:0 0 18px;letter-spacing:-.01em}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 26px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.meta b{display:block;color:var(--ink);font-size:14.5px;font-weight:600}
+.abstract{background:var(--soft);border-left:4px solid var(--accent);padding:18px 22px;margin:0 0 18px;border-radius:0 8px 8px 0}
+.abstract h2{all:unset;display:block;font:700 13px system-ui,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.abstract p{margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.facts div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.facts b{display:block;color:var(--ink);font-size:15px}
+.invite{font-style:italic;color:var(--mute);margin:0 0 8px}
+.part{font:700 12px system-ui,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:64px 0 -30px;display:flex;align-items:center;gap:12px}
+.part::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-size:25px;line-height:1.25;margin:56px 0 12px;letter-spacing:-.005em}
+h2 .n{display:inline-block;color:var(--accent);font-weight:700;margin-right:10px;font-variant-numeric:tabular-nums}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+ul{padding-left:22px;margin:0 0 14px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:12px 0 22px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;border-bottom:2px solid #cfd6e1;background:none}
+tr:hover td{background:#fafbfd}
+.scroll{overflow-x:auto}
+table.map td{text-align:center}
+table.map td:first-child,table.map td:nth-child(3){text-align:left}
+table.map tr.me td{background:var(--accent2);font-weight:600}
+.box{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:16px 18px;margin:16px 0}
+.box.warn{background:var(--amber2);border-color:#f1d29e}
+.nv{display:inline-block;font-weight:600;font-size:11.5px;background:var(--amber2);color:var(--amber);border:1px solid #f1d29e;border-radius:5px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.ok{display:inline-block;font-weight:600;font-size:11.5px;background:#e8f5ee;color:var(--green);border:1px solid #bfe3cd;border-radius:5px;padding:0 6px;margin-left:6px}
+.small{font-size:14px;line-height:1.55;color:var(--mute)}
+.fig{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+svg text{font-family:system-ui,Arial,sans-serif}
+.node{cursor:pointer}
+.node rect{fill:#fff;stroke:#1d2433;stroke-width:1.6}
+.node:hover rect,.node.sel rect{fill:var(--accent2)}
+.node.mod rect{stroke:#1d2433}
+#detail{min-height:110px}
+#detail h3{margin-top:0}
+.c{color:var(--accent);text-decoration:none;border-bottom:1px solid #a9c1e2}
+.c:hover{background:var(--accent2)}
+.c::after{display:none}
+.src li{margin:8px 0}
+.src .c{color:inherit;border:0}
+.src .c::after{display:inline-block;white-space:nowrap;font:600 10px system-ui,Arial,sans-serif;margin-left:6px;padding:0 5px;border-radius:4px;vertical-align:1px}
+.c.core::after{content:"peer-reviewed study";background:#e3f4e6;color:#2d7a45}
+.c.care::after{content:"use with care";background:#fff0d9;color:#9a5d0b}
+.c.theory::after{content:"theory or scale source";background:#eef0f3;color:#5b6577}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font:13.5px/1.5 system-ui,Arial,sans-serif;margin:8px 0 14px;color:var(--mute)}
+.key .c::after{display:inline-block;white-space:nowrap;font:600 10px system-ui,Arial,sans-serif;margin-left:0;padding:0 5px;border-radius:4px}
+.key .c{border:0;color:var(--ink)}
+.cc{display:inline-block;padding:0 6px;border-radius:4px;font:600 12px system-ui,Arial,sans-serif;margin:2px 4px 2px 0;color:#1d2433}
+footer{margin-top:70px;border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font:13px system-ui,Arial,sans-serif}
+#top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--accent);font:600 18px system-ui;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+@media (max-width:980px){
+ .layout{display:block}
+ #side{position:sticky;top:0;height:auto;z-index:10;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line)}
+ #side .who,#side nav{display:none}
+ #side.open nav{display:block;max-height:70vh;overflow-y:auto;padding-bottom:8px}
+ #side .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ #side .brand{margin:0;font-size:14px}
+ #menuBtn{display:block;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;font:600 13px system-ui;color:var(--ink);cursor:pointer}
+ main{padding:26px 18px 70px}
+ h1{font-size:27px}
+ .meta,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html{scroll-padding-top:64px}
+}
+@media print{#side,#top{display:none}.layout{display:block}main{padding:0;max-width:none}}
+</style>
+
+</head>
+<body>
+<div class="layout">
+<aside id="side">
+ <div class="bar"><p class="brand">Who Is Cited?</p><button id="menuBtn" aria-expanded="false" aria-controls="toc">Contents</button></div>
+ <p class="who">Research proposal · Ahmad Awni Nutsheh</p>
+ <nav id="toc" aria-label="Contents">
+  <p class="grp">Proposal</p>
+  <ol>
+   <li><a href="#q"><span>01</span>Research questions</a></li>
+   <li><a href="#model"><span>02</span>Conceptual model</a></li>
+   <li><a href="#why"><span>03</span>Rationale</a></li>
+   <li><a href="#lit"><span>04</span>Literature review</a></li>
+   <li><a href="#gap"><span>05</span>Research gap</a></li>
+   <li><a href="#sig"><span>06</span>Significance</a></li>
+   <li><a href="#hyp"><span>07</span>Hypotheses</a></li>
+   <li><a href="#design"><span>08</span>Design</a></li>
+   <li><a href="#measures"><span>09</span>Measures</a></li>
+  </ol>
+  <p class="grp">Supporting material</p>
+  <ol>
+   <li><a href="#near"><span>10</span>Nearest studies</a></li>
+   <li><a href="#search"><span>11</span>Search record</a></li>
+   <li><a href="#journals"><span>12</span>Journal check</a></li>
+   <li><a href="#nv"><span>13</span>Open items</a></li>
+   <li><a href="#sources"><span>14</span>References</a></li>
+  </ol>
+ </nav>
+</aside>
+<main>
+<p class="kicker">PhD research proposal · Innovative Marketing Strategies (28119)</p>
+<h1>Who Is Cited? Source Type in Generative AI Answers and Consumers' Trust in Product Recommendations</h1>
+<div class="meta">
+ <div>Student<b>Ahmad Awni Nutsheh</b></div>
+ <div>Supervisor<b>Dr. Žanete Garanti</b></div>
+ <div>Programme<b>PhD in Business Administration, Palestine Polytechnic University</b></div>
+ <div>Date<b>7 December 2026</b></div>
+</div>
+<div class="abstract">
+<h2>Summary</h2>
+<p>Generative AI tools now answer product questions, and their answers often name a source. Earlier studies show that naming a source can raise trust, but they mostly compare a source with no source. This study asks whether the <i>type</i> of cited source matters: the brand's own website, an independent expert review, or customer reviews. In a 4 × 2 mixed online experiment, about 400 participants will read scripted AI product recommendations that differ only in the cited source, for a low-risk and a high-risk purchase. The main outcome is trust in the recommendation. Perceived manipulation and trust in the cited source are tested as mechanisms.</p>
+</div>
+<div class="facts">
+ <div>Design<b>4 × 2 mixed experiment</b></div>
+ <div>Main outcome<b>Trust in the recommendation</b></div>
+ <div>Planned sample<b>About 400 adults</b></div>
+ <div>Stage<b>Proposal, before pretest</b></div>
+</div>
+<p class="invite">I would welcome your comments on any part of this proposal, especially the research questions, the gap and the design.</p>
+<p class="part">Proposal</p>
+<h2 id="q"><span class="n">01</span>The research questions and the working title</h2>
+<p><b>Main research question.</b> Does the type of source cited inside a generative AI product recommendation change consumers' trust in the recommendation, and does this depend on product risk?</p>
+<div class="scroll"><table>
+<tr><th style="width:10%">No.</th><th>Sub-question</th><th style="width:22%">Answered by</th></tr>
+<tr><td>RQ1</td><td>Does an AI answer that cites a source earn more trust than the same answer with no source?</td><td>H1</td></tr>
+<tr><td>RQ2</td><td>Which cited source earns the most trust: the brand's website, an independent expert review, or customer reviews?</td><td>H2 and an open question (expert vs. customer reviews)</td></tr>
+<tr><td>RQ3</td><td>Does the effect of the cited source change when the purchase is riskier?</td><td>H3</td></tr>
+<tr><td>RQ4</td><td>Why does the source matter: through perceived manipulation, through trust in the cited source, or both?</td><td>H4, H5</td></tr>
+<tr><td>RQ5</td><td>Does trust in the recommendation carry over to purchase intention?</td><td>H6</td></tr>
+</table></div>
+<p><b>Working title.</b> Who Is Cited? Source Type in Generative AI Answers and Consumers' Trust in Product Recommendations.</p>
+<p><b>In plain terms.</b> An AI tool answers a question about a product and names where its information came from. The source may be the brand's own website, an independent expert review, or customer reviews. A fourth group sees no source. I ask whether this choice changes how much people trust the answer.</p>
+<h2 id="model"><span class="n">02</span>Conceptual model</h2>
+<p class="small">Click a box to see how it is measured.</p>
+<div class="scroll fig">
+<svg id="model-svg" viewBox="0 0 900 500" role="img" aria-label="Figure 1. Conceptual model. Cited source type affects trust in the recommendation (H1, H2). Product risk moderates this effect (H3). Perceived manipulation (H4) and trust in the cited source (H5) mediate it. Trust in the recommendation raises purchase intention (H6)." width="100%" style="min-width:680px;background:#fff">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2433"/></marker>
+  </defs>
+  <line x1="222" y1="235" x2="676" y2="235" stroke="#1d2433" stroke-width="2.2" marker-end="url(#a)"/>
+  <line x1="214" y1="250" x2="338" y2="72" stroke="#1d2433" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="562" y1="72" x2="676" y2="196" stroke="#1d2433" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="214" y1="296" x2="338" y2="372" stroke="#1d2433" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="562" y1="372" x2="676" y2="274" stroke="#1d2433" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="450" y1="168" x2="450" y2="231" stroke="#1d2433" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="779" y1="285" x2="779" y2="322" stroke="#1d2433" stroke-width="2.2" marker-end="url(#a)"/>
+  <circle cx="450" cy="235" r="3.5" fill="#1d2433"/>
+  <text x="610" y="226" font-size="13" font-weight="700" fill="#1f4e8c" text-anchor="middle">H1, H2</text>
+  <text x="462" y="205" font-size="13" font-weight="700" fill="#1f4e8c">H3</text>
+  <text x="262" y="132" font-size="13" font-weight="700" fill="#1f4e8c" text-anchor="end">H4</text>
+  <text x="634" y="128" font-size="13" font-weight="700" fill="#1f4e8c">(–)</text>
+  <text x="276" y="362" font-size="13" font-weight="700" fill="#1f4e8c" text-anchor="end">H5</text>
+  <text x="640" y="338" font-size="13" font-weight="700" fill="#1f4e8c">(+)</text>
+  <text x="790" y="309" font-size="13" font-weight="700" fill="#1f4e8c">H6 (+)</text>
+  <g class="node" data-id="src"><rect x="20" y="150" width="202" height="168" rx="6"/>
+    <text x="121" y="172" text-anchor="middle" font-size="11" fill="#5b6577" letter-spacing=".06em">INDEPENDENT VARIABLE</text>
+    <text x="121" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">Cited source type</text>
+    <text x="34" y="218" font-size="12" fill="#1d2433">• No source (control)</text>
+    <rect x="28" y="228" width="186" height="82" rx="4" fill="none" stroke="#5b6577" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="36" y="242" font-size="10" fill="#5b6577">citation conditions (3)</text>
+    <text x="34" y="260" font-size="12" fill="#1d2433">• Brand website</text>
+    <text x="34" y="279" font-size="12" fill="#1d2433">• Independent expert review</text>
+    <text x="34" y="298" font-size="12" fill="#1d2433">• Customer reviews</text></g>
+  <g class="node mod" data-id="risk"><rect x="350" y="118" width="200" height="50" rx="6"/>
+    <text x="450" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2433">Product risk</text>
+    <text x="450" y="157" text-anchor="middle" font-size="11.5" fill="#5b6577">low vs. high (within subjects)</text></g>
+  <g class="node" data-id="man"><rect x="340" y="36" width="222" height="56" rx="6"/>
+    <text x="451" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2433">Perceived manipulation</text>
+    <text x="451" y="77" text-anchor="middle" font-size="11.5" fill="#5b6577">mediator · all four groups</text></g>
+  <g class="node" data-id="tsrc"><rect x="340" y="352" width="222" height="56" rx="6"/>
+    <text x="451" y="374" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2433">Trust in the cited source</text>
+    <text x="451" y="393" text-anchor="middle" font-size="11.5" fill="#5b6577">mediator · three citation groups</text></g>
+  <g class="node" data-id="dv"><rect x="678" y="185" width="202" height="100" rx="6"/>
+    <text x="779" y="207" text-anchor="middle" font-size="11" fill="#5b6577" letter-spacing=".06em">PRIMARY OUTCOME</text>
+    <text x="779" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2433">Trust in the</text>
+    <text x="779" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2433">recommendation</text></g>
+  <g class="node" data-id="pi"><rect x="688" y="324" width="182" height="56" rx="6"/>
+    <text x="779" y="344" text-anchor="middle" font-size="11" fill="#5b6577" letter-spacing=".06em">OUTCOME</text>
+    <text x="779" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2433">Purchase intention</text></g>
+  <text x="20" y="440" font-size="11.5" fill="#5b6577">Note. H1: any cited source vs. no source. H2: expert review and customer reviews vs. brand website. H3 concerns the direct path. H4 is tested in all four groups;</text>
+  <text x="20" y="458" font-size="11.5" fill="#5b6577">H5 in the three citation conditions, because the no-source group has no source to rate. Product and order of the two answers are counterbalanced.</text>
+  <text x="20" y="476" font-size="11.5" fill="#5b6577">Brand attitude is measured as an additional outcome and analysed like trust, without a separate hypothesis.</text>
+</svg>
+
+</div>
+<p class="small" style="margin-top:6px"><b>Figure 1.</b> Conceptual model of the study.</p>
+<div class="box" id="detail" aria-live="polite"><h3>Select a box</h3><p class="small">The details appear here.</p></div>
+<h3>What each path rests on</h3>
+<p class="small">Every path in the figure comes from a study I have read. The right-hand column shows evidence that points the other way, so the model is not built only on supporting results.</p>
+<div class="scroll"><table>
+<tr><th style="width:17%">Path</th><th>Supporting evidence</th><th style="width:34%">Evidence that limits it</th></tr>
+<tr><td>Source → trust (H1)</td><td><a class="c care" href="https://arxiv.org/abs/2504.06435" data-pdf="papers/restricted/LiAral_2025_arXiv_preprint.pdf#page=1">Li &amp; Aral (2025)</a>: references raised trust, even invalid ones. <a class="c care" href="https://doi.org/10.1609/aaai.v39i22.34550">Ding et al. (2025)</a>: any citation raised trust. <a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a>: a named review source raised adoption.</td><td><a class="c care" href="https://doi.org/10.1177/10711813251357884" data-pdf="papers/restricted/Lenz_2025_HFES.pdf#page=1">Lenz et al. (2025)</a>: no effect of citations on political questions. <a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun &amp; Bickmore (2025)</a>: a chatbot with source links was not trusted significantly more than one without.</td></tr>
+<tr><td>Source type → trust (H2)</td><td><a class="c theory" href="https://doi.org/10.1086/266350">Hovland &amp; Weiss (1951)</a>: the same message changed more opinions when its source was trusted. <a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a>: consumers expect persuasive intent from commercial senders.</td><td><a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun &amp; Bickmore (2025)</a>: health websites vs. social media, no main effect on trust (p = .221). <a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a>: publisher type had no clear effect.</td></tr>
+<tr><td>Risk as moderator (H3)</td><td><a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a>: the source effect was stronger for consumers who rely on information that lowers uncertainty (prevention focus). Related, not the same as risk.</td><td><a class="c core" href="https://doi.org/10.1038/s41598-026-80733-5" data-pdf="papers/restricted/Xing_2026_SciRep.pdf#page=1">Xing et al. (2026)</a> used low-stakes tasks only, so direct evidence under high risk is missing.</td></tr>
+<tr><td>Manipulation (H4)</td><td><a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a>: a named review source, compared with a vague or no source, lowered perceived manipulation, which raised adoption. They measured it in both conditions, so it can be measured in the no-source group. <a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a>: consumers expect persuasive intent from commercial senders.</td><td>No study has tested whether a <i>brand</i> source raises perceived manipulation inside an AI answer.</td></tr>
+<tr><td>Trust in the cited source (H5)</td><td><a class="c theory" href="https://doi.org/10.1287/orsc.14.1.5.12810">Stewart (2003)</a>: a link from a trusted site raised trust in the linked site.</td><td><a class="c care" href="https://doi.org/10.1016/j.chbr.2026.101112" data-pdf="papers/open/SarranDatt_2026_CHBReports.pdf#page=1">Sarran &amp; Datt (2026)</a>: institutional trust did not transfer by itself. <a class="c core" href="https://doi.org/10.1016/j.chbr.2026.101056" data-pdf="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1">Knor et al. (2026)</a>: users' own trust in the cited outlets did not change their choice to verify.</td></tr>
+<tr><td>Trust → purchase intention (H6)</td><td><a class="c core" href="https://doi.org/10.3390/jtaer21110386" data-pdf="papers/open/SahinYurder_2026_JTAER.pdf#page=1">Şahin &amp; Yurder (2026)</a>: trust was positively associated with decision confidence, which was positively associated with booking intention. <a class="c core" href="https://doi.org/10.1016/j.ipm.2026.105211" data-pdf="papers/restricted/CasermeiroCorpas_2027_IPM.pdf#page=1">Casermeiro-Corpas et al. (2027)</a>: trust was associated with credibility, and credibility with following the AI recommendation (β = .877).</td><td>Both are associations, not experiments; in this study the path from trust to purchase intention is also measured, not manipulated.</td></tr>
+</table></div>
+<h2 id="why"><span class="n">03</span>Why I chose this topic</h2>
+<p>Generative AI product recommendations involve two distinct sources of influence: the agent that delivers the recommendation and the information source cited within it. Understanding consumer responses therefore requires examining whether consumers evaluate the cited source in addition to the recommendation itself. <a class="c theory" href="https://doi.org/10.1086/266350">Hovland and Weiss (1951)</a> attributed identical content to sources of high or low trustworthiness and found greater immediate opinion change when the source was trustworthy, although the amount of information learned did not differ. Their work provides a basis for studying source attribution while holding message content constant.</p>
+<p>Consumers may interpret brand websites, independent expert reviews and customer reviews differently in terms of expertise and commercial motives. <a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban and Phua (2026)</a> argue that consumers readily anticipate the persuasive intent of commercial communicators such as hotels and influencers, whereas governmental and non-profit sources are perceived as public-interest communicators. In a master's thesis, <a class="c care" href="#sources" data-pdf="papers/restricted/DeAngelis_2025_thesis.pdf#page=1">De Angelis (2025)</a> reviews work describing word of mouth as experience-based information without commercial purpose. Building on this work, the present study tests whether consumers interpret the three source types differently. It does not assume that brand information is inherently less trustworthy, that expert reviews are necessarily independent, or that customer reviews are necessarily authentic.</p>
+<p>Three theoretical perspectives guide the study, and each is linked to a measured mechanism. First, source credibility research explains why changing the attributed source, while keeping the recommendation the same, could alter evaluations of the recommendation (<a class="c theory" href="https://doi.org/10.1086/266350">Hovland &amp; Weiss, 1951</a>). Second, the Persuasion Knowledge Model, as applied to AI-generated content by <a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban and Phua (2026)</a> and <a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a>, suggests that a commercial source may raise perceived manipulation and lower trust; perceived manipulation is therefore measured. Third, <a class="c theory" href="https://doi.org/10.1287/orsc.14.1.5.12810">Stewart (2003)</a> showed that a hypertext link from a trusted website raised trusting beliefs about the linked website; a citation inside an AI answer may work in a similar way. Because <a class="c care" href="https://doi.org/10.1016/j.chbr.2026.101112" data-pdf="papers/open/SarranDatt_2026_CHBReports.pdf#page=1">Sarran and Datt (2026)</a> found no automatic transfer of institutional trust to AI-generated advertising, trust in the cited source is measured as a mediator rather than assumed.</p>
+<p>Purchase-decision risk adds a boundary-condition question: does the influence of source type change as the consequences of an unsuitable purchase increase? Higher risk may increase attention to expertise or commercial motives. This expectation will be tested rather than assumed. <a class="c core" href="https://doi.org/10.1038/s41598-026-80733-5" data-pdf="papers/restricted/Xing_2026_SciRep.pdf#page=1">Xing et al. (2026)</a> deliberately avoided high-stakes tasks, so evidence on visible sources under higher risk is limited.</p>
+<p>Scripted responses allow recommendation content and presentation to be standardised across source conditions. However, the findings will require further validation in live interactions with generative AI tools. Risk is varied through the return policy of the same products, so that product category and price do not change with risk.</p>
+<h2 id="lit"><span class="n">04</span>Literature review</h2>
+<p class="small">This review covers only studies I have read. It is organised in five themes. Each theme ends with what it means for this study.</p>
+
+<h3>4.1 The AI agent and the cited source are two different things</h3>
+<p>Studies on AI recommendations have mostly asked <i>who</i> gives the advice. <a class="c core" href="https://doi.org/10.1007/s10660-025-10048-6" data-pdf="papers/open/Mazzu_2026_ECR.pdf#page=1">Mazzù et al. (2026)</a> compared an AI with a human expert. The AI was seen as more transparent and credible for search products, with no difference for experience products. When the human was described as a highly qualified "super expert", people preferred the human for experience products. <a class="c core" href="https://doi.org/10.3390/jtaer21110386" data-pdf="papers/open/SahinYurder_2026_JTAER.pdf#page=1">Şahin and Yurder (2026)</a> compared human reviews with an AI summary of the same reviews (N = 400). The AI summary gave lower trust and lower perceived diagnosticity, and more information overload. In a master's thesis, <a class="c care" href="#sources" data-pdf="papers/restricted/DeAngelis_2025_thesis.pdf#page=1">De Angelis (2025)</a> found higher purchase intention after online reviews than after a ChatGPT recommendation (5.22 vs. 3.44), with perceived risk as a mediator.</p>
+<p>All three studies change the channel or the agent. None keeps the AI agent the same and changes only the source that the answer cites. <b>For this study:</b> the AI agent is held constant, and only the cited source varies.</p>
+
+<h3>4.2 Showing a source often raises trust, but not always</h3>
+<p>The largest study is a preregistered experiment with 4,927 U.S. adults. <a class="c care" href="https://arxiv.org/abs/2504.06435" data-pdf="papers/restricted/LiAral_2025_arXiv_preprint.pdf#page=1">Li and Aral (2025)</a> found that reference links raised trust in AI search answers, and the rise was the same when the links were invalid. <a class="c care" href="https://doi.org/10.1609/aaai.v39i22.34550">Ding et al. (2025)</a> found that any citation raised trust; random citations earned less trust than relevant ones, and random citations that people checked earned no more trust than no citation. Other studies found smaller or no effects. <a class="c care" href="https://doi.org/10.1177/10711813251357884" data-pdf="papers/restricted/Lenz_2025_HFES.pdf#page=1">Lenz et al. (2025)</a> found no effect of citations on trust in answers to political questions (66 users, within subjects). <a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun and Bickmore (2025)</a> found that a chatbot with source links was not trusted significantly more than the same chatbot without links.</p>
+<p>Some studies measured other outcomes. <a class="c core" href="https://doi.org/10.1038/s41598-026-80733-5" data-pdf="papers/restricted/Xing_2026_SciRep.pdf#page=1">Xing et al. (2026)</a> found that a visible source lowered the acceptance of wrong answers from 45% to 36% (N = 800). <a class="c core" href="https://doi.org/10.1016/j.chbr.2026.101056" data-pdf="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1">Knor et al. (2026)</a> found that sources and warnings did not make people more likely to choose an answer for checking (N = 1,417). <a class="c core" href="https://doi.org/10.1016/j.ipm.2026.105211" data-pdf="papers/restricted/CasermeiroCorpas_2027_IPM.pdf#page=1">Casermeiro-Corpas et al. (2027)</a> linked access to supporting sources with trust in Google AI Overviews (β = .335), and their interviews showed that some users treated visible references as a sign of reliability without checking them.</p>
+<p><b>For this study:</b> the presence of a source is expected to raise trust (H1), but the effect may be small. Trust, acceptance and verification are different outcomes, so these studies do not contradict each other directly.</p>
+
+<h3>4.3 Does the type of source matter? Evidence is thin and mixed</h3>
+<p>Source credibility theory predicts that it should. <a class="c theory" href="https://doi.org/10.1086/266350">Hovland and Weiss (1951)</a> gave people the same message under a trusted or an untrusted source. Opinion changed more under the trusted source, while the amount of information learned did not differ.</p>
+<p>Only a few studies have varied the source <i>inside</i> an AI answer. <a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun and Bickmore (2025)</a> cited either health websites (CDC, WHO) or social media (Reddit, Quora) in health answers from a search engine, a chatbot, or a chatbot with links (N = 297 analysed). Source type had no main effect on trust (F(1, 291) = 1.50, p = .221, η² = .005), although it interacted with the search method. In follow-up interviews, people who saw both sources side by side noticed the difference and said they would trust the health websites more. The authors suggest that a between-subjects design made the source easy to miss. <a class="c core" href="https://doi.org/10.1016/j.chbr.2026.101056" data-pdf="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1">Knor et al. (2026)</a> varied the credibility of news outlets cited in AI search answers. High-credibility outlets, compared with no sources, lowered the chance that an answer was chosen for checking by 6 percentage points.</p>
+<p>The closest consumer study is <a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a>. In a hotel field experiment, 92.7% of guests accepted the AI's room advice when it named Ctrip user reviews with a link, against 83.6% when it referred vaguely to "professional websites". In two online studies (TripAdvisor with a link vs. no source), the effect depended on the consumer's regulatory focus and on whether negative reviews were shown. <a class="c care" href="https://doi.org/10.1177/10963480251401822" data-pdf="papers/restricted/Park_2025_conference-abstract_p8.pdf#page=1">Park et al. (2025, 2026)</a> compared a disclosed with an undisclosed source, and an internal with an external source, in AI travel advice (abstracts only). Outside AI answers, <a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban and Phua (2026)</a> varied who posted an Instagram travel ad (business, government, non-profit, influencer) and found no clear effect of the poster on brand credibility. A planned study by <a class="c care" href="https://doi.org/10.1145/3786304.3787937" data-pdf="papers/restricted/LiA_2026_CHIIR.pdf#page=1">Alice Li (2026)</a> will compare higher- and lower-quality sources in AI health summaries, but no results are reported yet.</p>
+<p><b>For this study:</b> no study compares a brand website, an independent expert review and customer reviews as the cited source in a product recommendation. Two design lessons follow. The source must be easy to see in the answer, and a source-recall check is needed (Yun &amp; Bickmore). Small effects are likely, which supports the sample size plan.</p>
+
+<h3>4.4 Two possible mechanisms, and the step to purchase intention</h3>
+<p><b>Perceived manipulation.</b> <a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a> found that a named source raised adoption partly because it lowered perceived manipulation and raised perceived authenticity. <a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban and Phua (2026)</a> apply persuasion knowledge to AI content: consumers expect commercial senders to try to persuade. A brand's own website is a commercial sender, so citing it may lead to more perceived manipulation than citing an independent source (H4). Because perceived manipulation can be judged without a named source, as Bu et al. did, it is measured in all four groups.</p>
+<p><b>Trust transfer.</b> <a class="c theory" href="https://doi.org/10.1287/orsc.14.1.5.12810">Stewart (2003)</a> showed that a link from a trusted website raised trust in the linked site. A citation inside an AI answer is a similar link, so trust in the cited source may pass to the recommendation (H5). This transfer is not automatic: <a class="c care" href="https://doi.org/10.1016/j.chbr.2026.101112" data-pdf="papers/open/SarranDatt_2026_CHBReports.pdf#page=1">Sarran and Datt (2026)</a> found no automatic transfer of institutional trust to AI-made ads, and <a class="c core" href="https://doi.org/10.1016/j.chbr.2026.101056" data-pdf="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1">Knor et al. (2026)</a> found that users' own trust in the cited outlets did not change their choice to verify. For this reason trust in the cited source is measured, not assumed. Expertise and trustworthiness are measured separately, using <a class="c theory" href="https://doi.org/10.1080/00913367.1990.10673191">Ohanian (1990)</a>.</p>
+<p><b>From trust to purchase intention.</b> Trust is expected to carry over to behaviour. <a class="c core" href="https://doi.org/10.3390/jtaer21110386" data-pdf="papers/open/SahinYurder_2026_JTAER.pdf#page=1">Şahin and Yurder (2026)</a> found that trust in review information was positively associated with decision confidence, which in turn was positively associated with booking intention. <a class="c core" href="https://doi.org/10.1016/j.ipm.2026.105211" data-pdf="papers/restricted/CasermeiroCorpas_2027_IPM.pdf#page=1">Casermeiro-Corpas et al. (2027)</a> found that trust in AI Overviews was linked to credibility, and credibility to following the recommendation and intending to use the tool. Purchase intention is therefore modelled as an outcome of trust in the recommendation (H6).</p>
+
+<h3>4.5 Risk as a boundary condition</h3>
+<p>Direct evidence on source effects under high purchase risk is missing. <a class="c core" href="https://doi.org/10.1038/s41598-026-80733-5" data-pdf="papers/restricted/Xing_2026_SciRep.pdf#page=1">Xing et al. (2026)</a> chose low-stakes tasks on purpose. <a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun and Bickmore (2025)</a> used medication questions, a high-risk setting, and still found no main effect of source type. <a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a> found a stronger source effect among prevention-focused consumers, who rely more on information that reduces uncertainty. This is related to risk, but it concerns the consumer's mindset, not the purchase. <a class="c care" href="#sources" data-pdf="papers/restricted/DeAngelis_2025_thesis.pdf#page=1">De Angelis (2025)</a> found that perceived risk carried the effect of the recommendation channel on purchase intention. <b>For this study:</b> risk is varied within subjects, by the return policy, and checked with the <a class="c theory" href="https://doi.org/10.1509/jmkg.70.1.079.qxd">Cox, Cox and Zimet (2006)</a> items (H3).</p>
+
+<h3>Summary of the review</h3>
+<ul>
+<li>Showing a source usually raises trust in AI answers, but some studies find no effect.</li>
+<li>The few studies that change the <i>type</i> of source used news outlets or health websites, not the sources used in shopping.</li>
+<li>No study compares brand, expert and customer sources in an AI product recommendation, or tests purchase risk as a boundary condition.</li>
+<li>Perceived manipulation and trust transfer are plausible mechanisms. Neither has been tested for these three source types.</li>
+<li>Trust is linked to decision and usage intentions in related studies, which supports purchase intention as a downstream outcome.</li>
+</ul>
+<h2 id="gap"><span class="n">05</span>The research gap</h2>
+<p>The literature review (Section 4) shows three things. First, showing a source usually raises trust in AI answers, but not always (<a class="c care" href="https://arxiv.org/abs/2504.06435" data-pdf="papers/restricted/LiAral_2025_arXiv_preprint.pdf#page=1">Li &amp; Aral, 2025</a>; <a class="c care" href="https://doi.org/10.1609/aaai.v39i22.34550">Ding et al., 2025</a>; but see <a class="c care" href="https://doi.org/10.1177/10711813251357884" data-pdf="papers/restricted/Lenz_2025_HFES.pdf#page=1">Lenz et al., 2025</a>; <a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun &amp; Bickmore, 2025</a>). Second, the few studies that varied the type or credibility of the source used health websites or news outlets, not the sources consumers meet when shopping (<a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun &amp; Bickmore, 2025</a>; <a class="c core" href="https://doi.org/10.1016/j.chbr.2026.101056" data-pdf="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1">Knor et al., 2026</a>). Third, trust, answer acceptance and verification are different outcomes (<a class="c core" href="https://doi.org/10.1038/s41598-026-80733-5" data-pdf="papers/restricted/Xing_2026_SciRep.pdf#page=1">Xing et al., 2026</a>; <a class="c core" href="https://doi.org/10.1016/j.chbr.2026.101056" data-pdf="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1">Knor et al., 2026</a>; <a class="c core" href="https://doi.org/10.1016/j.ipm.2026.105211" data-pdf="papers/restricted/CasermeiroCorpas_2027_IPM.pdf#page=1">Casermeiro-Corpas et al., 2027</a>), so these results do not test one single effect.</p>
+<p>Two studies come closest. <a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a> compared hotel recommendations from a generative AI assistant that named a review platform (such as TripAdvisor, with a link) with recommendations that named no specific source. Higher source transparency increased adoption through greater perceived authenticity and lower perceived manipulation. <a class="c care" href="https://doi.org/10.1177/10963480251401822" data-pdf="papers/restricted/Park_2025_conference-abstract_p8.pdf#page=1">Park et al.</a> (conference abstract, 2025; journal abstract, 2026) crossed recommendation structure with source disclosure (Study 1) and with source origin, internal versus external (Study 2), in travel recommendations, with perceived usefulness and reuse intention as outcomes. In both studies, the comparison is between showing and not showing a source, or between two source origins. Neither compares a brand website, an independent expert review and customer reviews, and neither tests purchase-decision risk. <a class="c core" href="https://doi.org/10.1007/s10660-025-10048-6" data-pdf="papers/open/Mazzu_2026_ECR.pdf#page=1">Mazzù et al. (2026)</a> are related but distinct: they compared AI and human recommendation providers, addressing who delivers a recommendation rather than which source it cites.</p>
+<p>The search covered Scopus and Google Scholar (4 December 2026), with a further search for new papers on 7 December 2026, focusing mainly on publications from 2024 onward. It did not identify an experiment that compares brand websites, independent expert reviews and customer reviews as sources cited within otherwise equivalent generative AI product recommendations, while also testing their interaction with purchase-decision risk. Following <a class="c theory" href="https://doi.org/10.1177/1350508410372151">Sandberg and Alvesson (2011)</a>, the primary gap is of the neglect-spotting type, because this comparison remains under-researched in the literature located. The gap also has a secondary confusion-spotting element: the risk factor tests a possible boundary condition for citation effects. The experiment cannot, however, establish why the findings of previous studies differ.</p>
+<p>The proposed study therefore uses a 4 × 2 mixed experiment. Cited source type (brand website, independent expert review, customer reviews, or no citation) varies between participants, and product risk (low or high) varies within participants. Participants will evaluate scripted responses presented as generative AI product recommendations. Trust in the recommendation is the primary outcome; purchase intention is modelled as a downstream outcome of trust, and brand attitude is an additional outcome. The gap remains provisional, because the search had coverage limits and the full text of the journal article by Park et al. could not be accessed.</p>
+<h3>Evidence map</h3>
+<p class="small">✓ = yes; – = no; ~ = partly. Read across a row to see what each study covers. The last row is this study.</p>
+<div class="scroll"><table class="map">
+<tr><th>Study</th><th>Source inside an AI answer</th><th>What about the source varied</th><th>Brand vs. expert vs. customer</th><th>Product purchase</th><th>Risk tested</th><th>Trust measured</th></tr>
+<tr><td><a class="c care" href="https://arxiv.org/abs/2504.06435" data-pdf="papers/restricted/LiAral_2025_arXiv_preprint.pdf#page=1">Li &amp; Aral (2025)</a></td><td>✓</td><td>Present or absent; valid or invalid</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+<tr><td><a class="c care" href="https://doi.org/10.1609/aaai.v39i22.34550">Ding et al. (2025)</a></td><td>✓</td><td>Number of citations; relevant or random</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+<tr><td><a class="c care" href="https://doi.org/10.1177/10711813251357884" data-pdf="papers/restricted/Lenz_2025_HFES.pdf#page=1">Lenz et al. (2025)</a></td><td>✓</td><td>Present or absent</td><td>–</td><td>–</td><td>–</td><td>✓</td></tr>
+<tr><td><a class="c core" href="https://doi.org/10.1038/s41598-026-80733-5" data-pdf="papers/restricted/Xing_2026_SciRep.pdf#page=1">Xing et al. (2026)</a></td><td>✓</td><td>Present or absent</td><td>–</td><td>–</td><td>low stakes only</td><td>acceptance</td></tr>
+<tr><td><a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun &amp; Bickmore (2025)</a></td><td>✓</td><td>Health websites or social media</td><td>~ credibility only</td><td>– health</td><td>–</td><td>✓</td></tr>
+<tr><td><a class="c core" href="https://doi.org/10.1016/j.chbr.2026.101056" data-pdf="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1">Knor et al. (2026)</a></td><td>✓</td><td>Credibility of news outlets</td><td>~ credibility only</td><td>– politics</td><td>–</td><td>verification</td></tr>
+<tr><td><a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a></td><td>✓</td><td>Named review platform or vague / no source</td><td>–</td><td>~ hotel</td><td>–</td><td>adoption</td></tr>
+<tr><td><a class="c care" href="https://doi.org/10.1177/10963480251401822" data-pdf="papers/restricted/Park_2025_conference-abstract_p8.pdf#page=1">Park et al. (2025, 2026)</a></td><td>✓</td><td>Disclosed or not; internal or external</td><td>–</td><td>~ travel</td><td>–</td><td>usefulness</td></tr>
+<tr><td><a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a></td><td>– social media post</td><td>Who posted the ad</td><td>~</td><td>~ travel</td><td>–</td><td>brand credibility</td></tr>
+<tr class="me"><td><b>This study</b></td><td>✓</td><td>Type of cited source</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+</table></div>
+<div class="box warn">
+<p class="sans" style="margin:0 0 6px"><b>Limits of this gap claim</b></p>
+<ul>
+<li>It is a statement about my search, not proof that no such study exists.</li>
+<li>For Park et al. I read the conference abstract and the journal abstract. The full article is not available through my university. <span class="nv">full text not read</span></li>
+<li>Google Scholar: page 1 of two searches. Web of Science was not searched.</li>
+</ul>
+</div>
+<h2 id="sig"><span class="n">06</span>Significance of the study</h2>
+<p><b>Theoretical significance.</b> The study distinguishes two sources of influence in generative AI recommendations: the agent delivering the recommendation and the information source cited within it. <a class="c core" href="https://doi.org/10.1007/s10660-025-10048-6" data-pdf="papers/open/Mazzu_2026_ECR.pdf#page=1">Mazzù et al. (2026)</a> compared AI and human recommenders. The present study instead holds the agent constant and manipulates only the cited source. In doing so, it extends source credibility research (<a class="c theory" href="https://doi.org/10.1086/266350">Hovland &amp; Weiss, 1951</a>) to generative AI answers. It also moves beyond studies that compare a named source with no source (<a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al., 2027</a>) by asking which named source matters. The inclusion of purchase-decision risk tests a potential boundary condition. Measuring perceived manipulation and trust in the cited source allows two proposed mechanisms to be tested directly.</p>
+<p><b>Practical significance.</b> For marketers, the findings may inform decisions about which information sources to invest in: owned brand content, independent expert reviews or customer reviews. For designers of AI recommendation interfaces, they may guide how cited sources are displayed. The findings are also relevant to transparency. <a class="c care" href="https://arxiv.org/abs/2504.06435" data-pdf="papers/restricted/LiAral_2025_arXiv_preprint.pdf#page=1">Li and Aral (2025)</a> found that references raised trust even when they were invalid, so it matters to know which kinds of cited sources consumers rely on.</p>
+<p><b>Methodological significance.</b> The recommendation text is held constant across conditions, and only the cited source varies. This design isolates the effect of source type. It avoids the confound reported by <a class="c core" href="https://doi.org/10.3390/jtaer21110386" data-pdf="papers/open/SahinYurder_2026_JTAER.pdf#page=1">Şahin and Yurder (2026)</a>, in which the source and other message features varied together.</p>
+<h2 id="hyp"><span class="n">07</span>Hypotheses (draft)</h2>
+<div class="scroll"><table>
+<tr><th style="width:9%">No.</th><th>Hypothesis</th><th style="width:32%">Basis</th></tr>
+<tr><td>H1</td><td>A cited source (any of the three) leads to higher trust in the recommendation than no cited source.</td><td><a class="c care" href="https://arxiv.org/abs/2504.06435" data-pdf="papers/restricted/LiAral_2025_arXiv_preprint.pdf#page=1">Li &amp; Aral (2025)</a>; <a class="c care" href="https://doi.org/10.1609/aaai.v39i22.34550">Ding et al. (2025)</a>; <a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a></td></tr>
+<tr><td>H2</td><td>An independent expert review or customer reviews lead to higher trust than the brand website.</td><td><a class="c theory" href="https://doi.org/10.1086/266350">Hovland &amp; Weiss (1951)</a>; <a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a>. Mixed evidence: <a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun &amp; Bickmore (2025)</a> found no main effect of source type.</td></tr>
+<tr><td>H3</td><td>Product risk moderates H2: the advantage of independent sources over the brand website is larger when risk is high.</td><td>Boundary-condition reasoning; related evidence in <a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a> (prevention focus); <a class="c core" href="https://doi.org/10.1038/s41598-026-80733-5" data-pdf="papers/restricted/Xing_2026_SciRep.pdf#page=1">Xing et al. (2026)</a> studied low-stakes tasks only</td></tr>
+<tr><td>H4</td><td>Perceived manipulation mediates the effect of source type on trust: it is lower when an independent source (expert review or customer reviews) is cited than when the brand website or no source is given, and higher perceived manipulation lowers trust in the recommendation.</td><td><a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a>; <a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a></td></tr>
+<tr><td>H5</td><td>Trust in the cited source mediates the effect of source type on trust in the recommendation.</td><td><a class="c theory" href="https://doi.org/10.1287/orsc.14.1.5.12810">Stewart (2003)</a>; tested because <a class="c care" href="https://doi.org/10.1016/j.chbr.2026.101112" data-pdf="papers/open/SarranDatt_2026_CHBReports.pdf#page=1">Sarran &amp; Datt (2026)</a> found no automatic transfer</td></tr>
+<tr><td>H6</td><td>Higher trust in the recommendation leads to higher purchase intention.</td><td><a class="c core" href="https://doi.org/10.3390/jtaer21110386" data-pdf="papers/open/SahinYurder_2026_JTAER.pdf#page=1">Şahin &amp; Yurder (2026)</a>; <a class="c core" href="https://doi.org/10.1016/j.ipm.2026.105211" data-pdf="papers/restricted/CasermeiroCorpas_2027_IPM.pdf#page=1">Casermeiro-Corpas et al. (2027)</a></td></tr>
+<tr><td>RQ</td><td>Do expert reviews and customer reviews differ? No direction is predicted: expertise favours experts, while experience and absence of commercial purpose may favour customer reviews.</td><td><a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a>; <a class="c care" href="#sources" data-pdf="papers/restricted/DeAngelis_2025_thesis.pdf#page=1">De Angelis (2025)</a></td></tr>
+</table></div>
+<p class="small">H4 is tested in all four groups. H5 is tested among the three groups that see a source, because the no-source group has no source to rate. H4 makes no prediction for the brand website versus no source. H3 concerns the direct effect only; whether risk also changes the mediated paths (moderated mediation) is left for a later stage, because it needs a larger sample.</p>
+<h2 id="design"><span class="n">08</span>Design</h2>
+<p><b>4 × 2 mixed online experiment.</b> Each person is randomly assigned to one cited-source condition and sees two scripted AI answers: one for a low-risk purchase and one for a high-risk purchase. The answers are identical across conditions except for the sentence that names the source.</p>
+<div class="scroll"><table>
+<tr><th style="width:28%">Part</th><th>Plan</th></tr>
+<tr><td>Factor 1: cited source (between)</td><td>No source (control); brand website; independent expert review; customer reviews.</td></tr>
+<tr><td>Factor 2: product risk (within)</td><td>Two made-up products from different categories with similar prices. Low risk: "free returns within 30 days". High risk: "final sale, no returns or exchanges". Which product is high risk, and the order of the two answers, are counterbalanced, so product and order are not tied to risk.</td></tr>
+<tr><td>Why risk is set by the return policy</td><td>Changing the product would mix risk with product category. Changing the price would also change perceived quality. The return policy changes the cost of a wrong choice while the product and price stay the same.</td></tr>
+<tr><td>Pretest</td><td>About 80 people rate both versions on perceived risk, <b>expected quality</b> and <b>trust in the seller</b>. Risk should differ; quality and trust in the seller should not. If "no returns" also lowers expected quality or trust in the seller, risk will instead be varied by the consequence of a poor choice (for example, buying for an important one-off event). <span class="nv">pretest not yet run</span></td></tr>
+<tr><td>Main outcome</td><td>Trust in the recommendation.</td></tr>
+<tr><td>Other outcomes</td><td>Purchase intention, as an outcome of trust (H6); brand attitude, as an additional outcome.</td></tr>
+<tr><td>Mediators</td><td>Perceived manipulation (H4), measured in all four groups. Trust in the cited source (H5), measured only in the three groups that see a source. Credibility of the cited source is a secondary outcome, also measured only in those three groups.</td></tr>
+<tr><td>Checks</td><td>Recall of the source (the source is shown as a clear label in the answer, because in the study by Yun and Bickmore people often missed it); perceived risk (manipulation check for risk); one attention check; "Did you think AI wrote the answer?".</td></tr>
+<tr><td>Analysis</td><td>Mixed ANOVA (source × risk) on each outcome; planned contrasts for H1 and H2; mediation models for H4 (all four groups) and H5 (three citation groups); a serial model, source → trust → purchase intention, for H6. Because each person gives two answers, the mediation models will take the repeated measures into account.</td></tr>
+</table></div>
+
+<h3>Sample size</h3>
+<p>Planned with the formulas used by G*Power (α = .05, power = .80). The effect sizes are set on the small side, because the closest evidence shows small or null effects of source manipulations: no clear effect of publisher type (<a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua, 2026</a>), a modest effect of a third-party seal (<a class="c care" href="https://doi.org/10.1016/j.chbr.2026.101112" data-pdf="papers/open/SarranDatt_2026_CHBReports.pdf#page=1">Sarran &amp; Datt, 2026</a>), a drop from 45% to 36% in accepting wrong answers (<a class="c core" href="https://doi.org/10.1038/s41598-026-80733-5" data-pdf="papers/restricted/Xing_2026_SciRep.pdf#page=1">Xing et al., 2026</a>), and η² = .005 for source type in <a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun &amp; Bickmore, 2025</a>. Interaction effects are usually smaller than main effects, so f = 0.10 is assumed for the interaction.</p>
+<div class="scroll"><table>
+<tr><th>Effect tested</th><th>Assumed effect</th><th>4 × 2 all between subjects</th><th>4 × 2 mixed (correlation between the two answers .3 to .5)</th></tr>
+<tr><td>Source type</td><td>f = 0.15</td><td>489</td><td>319 to 368</td></tr>
+<tr><td>Source × risk</td><td>f = 0.10</td><td>1,095</td><td>277 to 386</td></tr>
+</table></div>
+<p><b>Target:</b> 400 complete responses (100 per source group); recruit about 450 to allow for exclusions. <span class="nv">to be recomputed in G*Power by the student</span></p>
+<p><b>Limit for H2.</b> H2 compares 200 people (expert and customer reviews) with 100 people (brand website). With 400 participants this contrast can detect a difference of about d = 0.30 (d = 0.28 to 0.30, using the mean of the two answers; d = 0.35 for one answer). A smaller true effect could be missed. Detecting d = 0.20 would need a much larger sample, so a null result for H2 must be read with care.</p>
+
+<h3>Weak points, stated early</h3>
+<ul>
+<li><b>A no-returns policy may signal lower quality</b> and lower trust directly, not only higher risk. The pretest checks this (see above).</li>
+<li><b>Two answers per person</b> may reveal the purpose of the study. The two products come from different categories, and the order is counterbalanced.</li>
+<li><b>Source and wording can mix.</b> "According to 2,300 customers" adds a number; "independent expert" adds a credential. <a class="c core" href="https://doi.org/10.3390/jtaer21110386" data-pdf="papers/open/SahinYurder_2026_JTAER.pdf#page=1">Şahin and Yurder (2026)</a> reported this problem. The source sentence must differ only in the source.</li>
+<li><b>People may not notice the source.</b> <a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun and Bickmore (2025)</a> found that people noticed the source when they compared answers side by side, but often not when they saw one answer. The source label will be visible, and source recall will be checked.</li>
+<li><b>Scripted answers</b> limit what can be said about live AI tools.</li>
+<li><b>Sample:</b> without a paid panel, a convenience sample limits generalisation.</li>
+</ul>
+<h3>Fallback</h3>
+<p>4 × 1 with one product, keeping perceived risk as a measured variable. The question "when does the source matter?" would be lost; the main question and the no-source control would be kept.</p>
+<h2 id="measures"><span class="n">09</span>Measures</h2>
+<p class="small">Each scale below comes from a paper I have read, where the items are printed (except perceived manipulation, see the last row). All items use 7-point scales.</p>
+<div class="scroll"><table>
+<tr><th>Concept</th><th>Items (short form)</th><th>Taken from</th><th>Status</th></tr>
+<tr><td>Trust in the recommendation</td><td>5 items: "I think this response is accurate / believable / biased (reversed) / complete / trustworthy". α above .87 in the source.</td><td><a class="c care" href="https://arxiv.org/abs/2504.06435" data-pdf="papers/restricted/LiAral_2025_arXiv_preprint.pdf#page=1">Li &amp; Aral (2025)</a>, supplementary material</td><td><span class="ok">items in hand</span></td></tr>
+<tr><td>Purchase intention (H6)</td><td>3 semantic pairs: unlikely–likely, improbable–probable, impossible–possible. α = .96.</td><td><a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a></td><td><span class="ok">items in hand</span></td></tr>
+<tr><td>Brand attitude</td><td>6 semantic pairs: unappealing–appealing, unpleasant–pleasant, boring–interesting, dislikeable–likeable, negative–positive, bad–good. α = .92.</td><td><a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a></td><td><span class="ok">items in hand</span></td></tr>
+<tr><td>Perceived risk (check)</td><td>4 items, e.g. "Buying this product is risky", "…would make me feel anxious". α = .77 in the source; wording adapted from product use to purchase.</td><td><a class="c theory" href="https://doi.org/10.1509/jmkg.70.1.079.qxd">Cox, Cox &amp; Zimet (2006)</a></td><td><span class="ok">items in hand</span></td></tr>
+<tr><td>Credibility of the cited source (secondary)</td><td>Expertise: not an expert–expert, inexperienced–experienced, unknowledgeable–knowledgeable, unqualified–qualified, unskilled–skilled.</td><td><a class="c theory" href="https://doi.org/10.1080/00913367.1990.10673191">Ohanian (1990)</a>, as reproduced in the Handbook of Marketing Scales (2011)</td><td><span class="ok">items in hand</span></td></tr>
+<tr><td>Trust in the cited source (H5)</td><td>Trustworthiness: undependable–dependable, dishonest–honest, unreliable–reliable, insincere–sincere, untrustworthy–trustworthy. Reliability .89–.90 in the source.</td><td><a class="c theory" href="https://doi.org/10.1080/00913367.1990.10673191">Ohanian (1990)</a></td><td><span class="ok">items in hand</span></td></tr>
+<tr><td>Perceived manipulation (H4)</td><td>Construct and use as in Bu et al.; their items are in an online appendix that I have not yet obtained.</td><td><a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a></td><td><span class="nv">items not yet obtained</span></td></tr>
+</table></div>
+<p class="part">Supporting material</p>
+<h2 id="near"><span class="n">10</span>What the nearest studies did</h2>
+<div class="scroll"><table>
+<tr><th style="width:23%">Study</th><th>What it did</th><th style="width:30%">Difference from this study</th></tr>
+<tr><td><a class="c core" href="https://doi.org/10.1016/j.ijhm.2026.104878">Bu et al. (2027)</a>. Int. J. of Hospitality Management 140, 104878</td><td>One field experiment in a hotel and two online experiments. A GenAI assistant named a review platform (with a link) or a vague or no source (field study: 92.7% vs. 83.6% accepted the advice). Named source raised adoption through higher authenticity and lower perceived manipulation.</td><td>Hotels; one source type (review platform) versus none. No comparison of brand, expert and customer sources; no risk factor.</td></tr>
+<tr><td><a class="c care" href="https://doi.org/10.1177/10963480251401822" data-pdf="papers/restricted/Park_2025_conference-abstract_p8.pdf#page=1">Park et al. (2025, 2026)</a>. Conference abstract; journal abstract in J. of Hospitality &amp; Tourism Research 50(7)</td><td>Two scenario studies of AI travel recommendations: structure × source disclosed or not; structure × internal or external source. Outcomes: perceived usefulness, reuse intention.</td><td>Travel; two source origins, not three source types; no risk factor; trust not the outcome. <span class="nv">full text not read</span></td></tr>
+<tr><td><a class="c care" href="https://doi.org/10.1145/3706599.3720239" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">Yun &amp; Bickmore (2025)</a>. CHI 2025 Extended Abstracts, Article 286</td><td>Health answers from a search engine, a chatbot, or a chatbot with links; the source was health websites or social media. 297 people analysed, between subjects, plus 6 interviews. No main effect of source type on trust.</td><td>Health, not products; credibility levels, not brand vs. expert vs. customer; no risk factor. Short paper.</td></tr>
+<tr><td><a class="c core" href="https://doi.org/10.1016/j.chbr.2026.101056" data-pdf="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1">Knor et al. (2026)</a>. CHB Reports 22, 101056</td><td>Conjoint experiment, 1,417 German adults, AI search answers on the 2024 EU elections. High-credibility news sources lowered the choice to verify by 6 points.</td><td>Politics; outcome is the choice to verify, not trust; news outlets, not shopping sources.</td></tr>
+<tr><td><a class="c core" href="https://doi.org/10.1016/j.chb.2026.109047" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">Balaban &amp; Phua (2026)</a>. Computers in Human Behavior 183</td><td>AI disclosure × four publishers of an Instagram travel post. Publisher type had no clear effect on brand credibility (p = .578) or brand attitude (p = .983).</td><td>"Source" means who posted the content, not a source cited inside an AI answer.</td></tr>
+<tr><td><a class="c core" href="https://doi.org/10.1007/s10660-025-10048-6" data-pdf="papers/open/Mazzu_2026_ECR.pdf#page=1">Mazzù et al. (2026)</a>. Electronic Commerce Research 26(5)</td><td>Experiments comparing an AI and a human expert recommending search and experience products. Mediators: transparency and credibility.</td><td>The source is who recommends, not what the answer cites.</td></tr>
+<tr><td><a class="c core" href="https://doi.org/10.3390/jtaer21110386" data-pdf="papers/open/SahinYurder_2026_JTAER.pdf#page=1">Şahin &amp; Yurder (2026)</a>. JTAER 21(11)</td><td>2 × 2: human reviews or AI summary × level of detail. The AI summary gave lower trust and usefulness.</td><td>Source and format were mixed; no manipulation checks. A lesson for my design.</td></tr>
+<tr><td><a class="c care" href="https://doi.org/10.1016/j.chbr.2026.101112" data-pdf="papers/open/SarranDatt_2026_CHBReports.pdf#page=1">Sarran &amp; Datt (2026)</a>. CHB Reports 22</td><td>80 people, within subjects, Guyana. A third-party seal raised trust and purchase intention a little. Exploratory.</td><td>Verification signals in ads, not sources inside answers.</td></tr>
+<tr><td><a class="c care" href="#sources" data-pdf="papers/restricted/DeAngelis_2025_thesis.pdf#page=1">De Angelis (2025)</a>. Master's thesis, LUISS</td><td>191 people: online reviews versus ChatGPT. Purchase intention 5.22 versus 3.44; perceived risk as mediator.</td><td>Two channels, not a cited source. Convenience sample.</td></tr>
+</table></div>
+<h2 id="search"><span class="n">11</span>Search record</h2>
+<p class="small">Run on 4 December 2026, with a further search for new papers on 7 December 2026. Scopus was reached through the university VPN and the Research4Life portal. Counts are what the page showed.</p>
+<div class="scroll"><table>
+<tr><th style="width:8%">Code</th><th>Query (short form)</th><th style="width:11%">Results</th></tr>
+<tr><td>A</td><td>Scopus, from 2024: (generative AI / AI search / chatbot / LLM) AND (citation / cited source / source credibility) AND (trust / credibility) AND (consumer / purchase intention)</td><td>32</td></tr>
+<tr><td>B</td><td>Scopus, from 2024: AI tools AND product recommendation / shopping AND (citation / source type / brand website / customer review / expert review) AND trust</td><td>4</td></tr>
+<tr><td>C</td><td>Scopus, from 2024: AI overview / answer engine / generative search AND brand / consumer AND cited / source type</td><td>8</td></tr>
+<tr><td>D</td><td>Scopus: titles of four studies mentioned in other papers (to confirm they exist)</td><td>3</td></tr>
+<tr><td>E</td><td>Scopus: titles of five other papers in my folder</td><td>0</td></tr>
+<tr><td>S1</td><td>Google Scholar, from 2024: "cited source" OR "source type" "generative AI" "product recommendation" trust experiment</td><td>about 30 (page 1 read)</td></tr>
+<tr><td>S2</td><td>Google Scholar, from 2025: "AI overview" OR "AI search" OR "answer engine" "cited" brand consumer trust experiment</td><td>about 946 (page 1 read)</td></tr>
+<tr><td>S3</td><td>Google Scholar, from 2024: "perceived risk" "AI recommendation" "source credibility" "customer reviews" "brand website" chatbot</td><td>0</td></tr>
+<tr><td>N</td><td>Further search for new studies on cited sources in AI answers, 7 December 2026</td><td>3 read in full; 1 abstract only (not used)</td></tr>
+</table></div>
+<p class="small">Abstracts for A (1–26), B and C were read; titles only for A 27–32. From search N, three papers were read in full (Yun &amp; Bickmore; Knor et al.; A. Li, 2026). One (Wang et al., 2025, Current Issues in Tourism) could be read only as an abstract, so it is not used. A paper missing from Scopus is not necessarily weak: it may be new or its journal may not be indexed.</p>
+
+<h2 id="journals"><span class="n">12</span>Journal check in Scopus Sources</h2>
+<p class="small">CiteScore 2025. "Best category rank" is the journal's best category in Scopus; it may not be the category closest to this topic.</p>
+<div class="scroll"><table>
+<tr><th>Journal</th><th>Paper</th><th>CiteScore</th><th>Best category rank</th></tr>
+<tr><td>Computers in Human Behavior</td><td>Balaban &amp; Phua</td><td>22.6</td><td>99% · 1/692</td></tr>
+<tr><td>Information Processing and Management</td><td>Casermeiro-Corpas et al.</td><td>16.8</td><td>98% · 2/83</td></tr>
+<tr><td>J. of Hospitality and Tourism Research</td><td>Park et al.</td><td>14.3</td><td>98% · 29/1698</td></tr>
+<tr><td>Electronic Commerce Research</td><td>Mazzù et al.</td><td>11.7</td><td>96% · 10/283</td></tr>
+<tr><td>Computers in Human Behavior Reports</td><td>Sarran &amp; Datt; Knor et al.</td><td>7.7</td><td>92% · 6/74</td></tr>
+<tr><td>J. Theoretical and Applied Electronic Commerce Research</td><td>Şahin &amp; Yurder</td><td>7.1</td><td>79% · 49/235</td></tr>
+<tr><td>Scientific Reports</td><td>Xing et al.</td><td>6.4</td><td>87% · 29/223</td></tr>
+<tr><td>Proc. Human Factors and Ergonomics Society</td><td>Lenz et al.</td><td>1.1</td><td>21% · 38/48</td></tr>
+<tr><td>Int. J. of Hospitality Management</td><td>Bu et al.</td><td colspan="2"><span class="nv">not checked yet</span></td></tr>
+</table></div>
+<h2 id="nv"><span class="n">13</span>Open items</h2>
+<p class="small">Items that are not yet confirmed, and how each will be checked.</p>
+<div class="scroll"><table>
+<tr><th style="width:38%">Item</th><th>Who confirms, and how</th></tr>
+<tr><td>Full text of Park et al. (journal article)</td><td>Student, if a copy can be obtained (not available through PPU).</td></tr>
+<tr><td>Items for perceived manipulation</td><td>Student, from the online appendix of Bu et al. (2027).</td></tr>
+<tr><td>Sample size</td><td>Student recomputes in G*Power (repeated measures, within-between interaction).</td></tr>
+<tr><td>Pretest of product risk and the two products</td><td>To be run before the main study.</td></tr>
+<tr><td>Scripts of the AI answers</td><td>To be written so that only the source sentence differs.</td></tr>
+<tr><td>Scopus check for the journal of Bu et al.</td><td>Student, in Scopus Sources.</td></tr>
+<tr><td>Full text of Wang et al. (2025), word-of-mouth-based AI recommendations</td><td>Student, if a copy can be obtained; only the abstract was read, so it is not used.</td></tr>
+<tr><td>More searching</td><td>Pages beyond page 1 of Google Scholar; Web of Science.</td></tr>
+</table></div>
+<h2 id="sources"><span class="n">14</span>References</h2>
+<p class="small">Every paper below has been read: in full, or, where stated, as an abstract. The label after each entry shows how much weight it can carry:</p>
+<div class="key"><span class="c core"></span><span><span class="c care"></span> preprint, conference paper, thesis, single-item measure or small sample</span><span class="c theory"></span></div>
+<p class="small">"Marked PDF" opens my reading copy, coloured with the Week 2 code: <span class="cc" style="background:#ffee4d">Yellow</span>research question and aims <span class="cc" style="background:#ffb359">Orange</span>gap and contribution <span class="cc" style="background:#8cde8c">Green</span>theory and definitions <span class="cc" style="background:#8cbfff">Blue</span>hypotheses <span class="cc" style="background:#cca6f2">Purple</span>sample, measures, analysis <span class="cc" style="background:#ff8080">Red</span>limitations. Online, it appears only for open-access papers.</p>
+<h3>Evidence about citations and trust</h3><ul class="src">
+<li><span class="c care">Li, H., &amp; Aral, S. (2025). Human trust in AI search: A large-scale experiment. arXiv preprint.</span> <a href="https://arxiv.org/abs/2504.06435">arXiv:2504.06435</a><span class="pw"> · <a class="pdf" data-pdf="papers/restricted/LiAral_2025_arXiv_preprint.pdf#page=1" href="papers/restricted/LiAral_2025_arXiv_preprint.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c care">Ding, Y., et al. (2025). Citations and trust in LLM generated responses. Proceedings of the AAAI Conference on Artificial Intelligence, 39(22). (Read in the arXiv version, 2501.01303.)</span> <a href="https://doi.org/10.1609/aaai.v39i22.34550">doi:10.1609/aaai.v39i22.34550</a></li>
+<li><span class="c care">Lenz, T., Brackey, R., &amp; Liu, Y. (2025). The effects of citations and confirmation bias on trust in chatbots. Proceedings of the Human Factors and Ergonomics Society Annual Meeting, 69(1).</span> <a href="https://doi.org/10.1177/10711813251357884">doi:10.1177/10711813251357884</a><span class="pw"> · <a class="pdf" data-pdf="papers/restricted/Lenz_2025_HFES.pdf#page=1" href="papers/restricted/Lenz_2025_HFES.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c core">Xing, Y., Zhang, Z., Zhang, Y., Zhang, M., &amp; Lu, X. (2026, in press). Source transparency and accuracy warnings support more selective reliance on generative-AI answers. Scientific Reports.</span> <a href="https://doi.org/10.1038/s41598-026-80733-5">doi:10.1038/s41598-026-80733-5</a><span class="pw"> · <a class="pdf" data-pdf="papers/restricted/Xing_2026_SciRep.pdf#page=1" href="papers/restricted/Xing_2026_SciRep.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c care">Yun, H. S., &amp; Bickmore, T. (2025). Framing health information: The impact of search methods and source types on user trust and satisfaction in the age of LLMs. In CHI EA ’25: Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (Article 286). ACM.</span> <a href="https://doi.org/10.1145/3706599.3720239">doi:10.1145/3706599.3720239</a><span class="pw"> · <a class="pdf" data-pdf="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1" href="papers/restricted/YunBickmore_2025_CHI-EA.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c core">Knor, E. L., Reiss, M. V., Möller, J., &amp; Merten, L. (2026). Determinants of verification behavior in generative search: Evidence from a conjoint experiment. Computers in Human Behavior Reports, 22, 101056.</span> <a href="https://doi.org/10.1016/j.chbr.2026.101056">doi:10.1016/j.chbr.2026.101056</a><span class="pw"> · <a class="pdf" data-pdf="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1" href="papers/open/KnorEtAl_2026_CHBReports.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c care">Li, A. (2026). The impact of generative AI search result design on user perceptions and information adoption. In Proceedings of CHIIR 2026 (pp. 399–404). ACM. (Doctoral work in progress; no results yet.)</span> <a href="https://doi.org/10.1145/3786304.3787937">doi:10.1145/3786304.3787937</a><span class="pw"> · <a class="pdf" data-pdf="papers/restricted/LiA_2026_CHIIR.pdf#page=1" href="papers/restricted/LiA_2026_CHIIR.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c core">Casermeiro-Corpas, Y., Rejón-Guardia, F., Vallespín, M., &amp; Molinillo, S. (2027). From search results to generative answers: Credibility assessment and trust formation in AI Overviews. Information Processing and Management, 64, 105211.</span> <a href="https://doi.org/10.1016/j.ipm.2026.105211">doi:10.1016/j.ipm.2026.105211</a><span class="pw"> · <a class="pdf" data-pdf="papers/restricted/CasermeiroCorpas_2027_IPM.pdf#page=1" href="papers/restricted/CasermeiroCorpas_2027_IPM.pdf#page=1">marked PDF</a></span></li></ul>
+<h3>Nearest studies</h3><ul class="src">
+<li><span class="c core">Bu, Y., Nguyen, M., Zhang, Y., Cheah, I., &amp; Shimul, A. S. (2027). Unveiling the black box: How source transparency shapes GenAI-driven hotel recommendation adoption. International Journal of Hospitality Management, 140, 104878.</span> <a href="https://doi.org/10.1016/j.ijhm.2026.104878">doi:10.1016/j.ijhm.2026.104878</a></li>
+<li><span class="c care">Park, J. E., Fan, A., &amp; So, K. K. F. (2026). Enhancing the effectiveness of generative AI travel recommendations: Balancing source credibility and cognitive load. Journal of Hospitality &amp; Tourism Research, 50(7), 989–1004. (Journal abstract and 2025 conference abstract read.)</span> <a href="https://doi.org/10.1177/10963480251401822">doi:10.1177/10963480251401822</a><span class="pw"> · <a class="pdf" data-pdf="papers/restricted/Park_2025_conference-abstract_p8.pdf#page=1" href="papers/restricted/Park_2025_conference-abstract_p8.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c core">Mazzù, M. F., Andria, A., Baccelloni, A., &amp; De Angelis, M. (2026). The impact of humans vs. AI recommendation on consumer reactions to products exposure. Electronic Commerce Research, 26(5), 4843–4883.</span> <a href="https://doi.org/10.1007/s10660-025-10048-6">doi:10.1007/s10660-025-10048-6</a><span class="pw"> · <a class="pdf" data-pdf="papers/open/Mazzu_2026_ECR.pdf#page=1" href="papers/open/Mazzu_2026_ECR.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c core">Balaban, D. C., &amp; Phua, J. (2026). Computers in Human Behavior, 183, 109047.</span> <a href="https://doi.org/10.1016/j.chb.2026.109047">doi:10.1016/j.chb.2026.109047</a><span class="pw"> · <a class="pdf" data-pdf="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1" href="papers/restricted/BalabanPhua_2026_CHB.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c core">Şahin, M. A., &amp; Yurder, Y. (2026). Reading human reviews or relying on AI summaries? Journal of Theoretical and Applied Electronic Commerce Research, 21(11), 386.</span> <a href="https://doi.org/10.3390/jtaer21110386">doi:10.3390/jtaer21110386</a><span class="pw"> · <a class="pdf" data-pdf="papers/open/SahinYurder_2026_JTAER.pdf#page=1" href="papers/open/SahinYurder_2026_JTAER.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c care">Sarran, J., &amp; Datt, A. (2026). Computers in Human Behavior Reports, 22, 101112.</span> <a href="https://doi.org/10.1016/j.chbr.2026.101112">doi:10.1016/j.chbr.2026.101112</a><span class="pw"> · <a class="pdf" data-pdf="papers/open/SarranDatt_2026_CHBReports.pdf#page=1" href="papers/open/SarranDatt_2026_CHBReports.pdf#page=1">marked PDF</a></span></li>
+<li><span class="c care">De Angelis, M. (2025). Trust in the digital age: Perceived risk as a mediator between e-WOM, ChatGPT recommendations, and purchase intention. Master’s thesis, LUISS.</span> <span class="pw"> · <a class="pdf" data-pdf="papers/restricted/DeAngelis_2025_thesis.pdf#page=1" href="papers/restricted/DeAngelis_2025_thesis.pdf#page=1">marked PDF</a></span></li></ul>
+<h3>Theory, method and scales</h3><ul class="src">
+<li><span class="c theory">Hovland, C. I., &amp; Weiss, W. (1951). The influence of source credibility on communication effectiveness. Public Opinion Quarterly, 15(4), 635–650. (Read in the reprint in Schramm, W. (Ed.), The Process and Effects of Mass Communication.)</span> <a href="https://doi.org/10.1086/266350">doi:10.1086/266350</a></li>
+<li><span class="c theory">Stewart, K. J. (2003). Trust transfer on the World Wide Web. Organization Science, 14(1), 5–17. (Read in the author’s accepted manuscript.)</span> <a href="https://doi.org/10.1287/orsc.14.1.5.12810">doi:10.1287/orsc.14.1.5.12810</a></li>
+<li><span class="c theory">Sandberg, J., &amp; Alvesson, M. (2011). Ways of constructing research questions: Gap-spotting or problematization? Organization, 18(1), 23–44.</span> <a href="https://doi.org/10.1177/1350508410372151">doi:10.1177/1350508410372151</a></li>
+<li><span class="c theory">Cox, A. D., Cox, D., &amp; Zimet, G. (2006). Understanding consumer responses to product risk information. Journal of Marketing, 70(1), 79–91.</span> <a href="https://doi.org/10.1509/jmkg.70.1.079.qxd">doi:10.1509/jmkg.70.1.079.qxd</a></li>
+<li><span class="c theory">Ohanian, R. (1990). Construction and validation of a scale to measure celebrity endorsers’ perceived expertise, trustworthiness, and attractiveness. Journal of Advertising, 19(3), 39–52. (Items read in Bearden, W. O., Netemeyer, R. G., &amp; Haws, K. L. (2011). Handbook of Marketing Scales, 3rd ed. SAGE.)</span> <a href="https://doi.org/10.1080/00913367.1990.10673191">doi:10.1080/00913367.1990.10673191</a></li></ul>
+<footer><p>Ahmad Awni Nutsheh · PhD in Business Administration, Palestine Polytechnic University · 7 December 2026</p></footer>
+</main>
+</div>
+<button id="top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+var D={
+src:{t:"Cited source type (between subjects)",b:"<p>Four groups: <b>no source</b> (control), <b>brand website</b>, <b>independent expert review</b>, <b>customer reviews</b>. Only the sentence that names the source differs.</p><p><b>Checks:</b> recall of the source; whether people think AI wrote the answer.</p><p class='small'><span class='nv'>scripts not written yet</span></p>"},
+risk:{t:"Product risk (within subjects, moderator)",b:"<p>Each person sees two answers. Low risk: free returns within 30 days. High risk: final sale, no returns. Product and order are counterbalanced.</p><p><b>Check:</b> perceived risk, 4 items after Cox, Cox &amp; Zimet (2006); pretest with about 80 people.</p><p class='small'><span class='nv'>pretest not run</span></p>"},
+dv:{t:"Trust in the recommendation (primary outcome)",b:"<p>5 items, 7 points (accurate, believable, biased reversed, complete, trustworthy), from Li &amp; Aral (2025), α above .87.</p><p><b>Brand attitude</b> (additional outcome): 6 semantic pairs, α = .92, as printed in Balaban &amp; Phua (2026). Analysed like trust, without a separate hypothesis.</p>"},
+pi:{t:"Purchase intention (outcome, H6)",b:"<p>3 semantic pairs (unlikely–likely, improbable–probable, impossible–possible), α = .96, as printed in Balaban &amp; Phua (2026).</p><p>Expected to rise with trust in the recommendation. Measured after trust, in all four groups.</p>"},
+man:{t:"Perceived manipulation (mediator, H4)",b:"<p>Expected to be lower when an independent source (expert review or customer reviews) is cited than when the brand website or no source is given, and to lower trust. Bu et al. (2027) measured it with and without a named source.</p><p class='small'>Measured in all four groups. <span class='nv'>items not yet obtained</span></p>"},
+tsrc:{t:"Trust in the cited source (mediator, H5)",b:"<p>Ohanian's trustworthiness items (dependable, honest, reliable, sincere, trustworthy), applied to the source named in the answer.</p><p class='small'>Measured in the three citation groups only. Credibility (Ohanian's expertise items) is a secondary outcome.</p>"}
+};
+var nodes=document.querySelectorAll('#model-svg .node'),box=document.getElementById('detail');
+function show(id){var d=D[id];if(!d)return;box.innerHTML='<h3>'+d.t+'</h3>'+d.b;
+ for(var i=0;i<nodes.length;i++){nodes[i].classList.toggle('sel',nodes[i].getAttribute('data-id')===id);}}
+for(var i=0;i<nodes.length;i++){(function(n){
+ n.setAttribute('tabindex','0');n.setAttribute('role','button');
+ n.addEventListener('click',function(){show(n.getAttribute('data-id'))});
+ n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(n.getAttribute('data-id'))}});
+})(nodes[i]);}
+var links=[].slice.call(document.querySelectorAll('#toc a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function onScroll(){var y=window.scrollY+120,k=0;for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)k=i;}
+ links.forEach(function(a,i){a.classList.toggle('on',i===k)});document.getElementById('top').classList.toggle('show',window.scrollY>600);}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.getElementById('top').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+var side=document.getElementById('side'),btn=document.getElementById('menuBtn');
+btn.addEventListener('click',function(){var o=side.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+links.forEach(function(a){a.addEventListener('click',function(){side.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
+var local=location.protocol==='file:';
+document.querySelectorAll('[data-pdf]').forEach(function(a){
+  var p=a.getAttribute('data-pdf'), open=p.indexOf('papers/open/')===0;
+  if(local||open){a.href=p;a.title='Opens the marked PDF';}
+  else if(a.classList.contains('pdf')){var w=a.closest('.pw');(w||a).remove();}
+  a.target='_blank';a.rel='noopener';
+});
+document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
+})();
+</script>
+</body>
+</html>
